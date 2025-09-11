@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish Chat App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+   <div class="chat-container">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <!-- User Icon and Name Input -->
+            <div class="flex items-center space-x-3 flex-grow">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-12 text-[#667eea]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <input type="text" id="username-input" value="Mayank"/>
+                <p class="text-sm" id="client-total">Online: 2</p> 
+            </div>
+
+            <!-- Chat Title -->
+            <!-- <h1 class="text-2xl font-bold text-gray-800 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                <span role="img" aria-label="chat bubble" class="text-4xl text-[#667eea] mr-2">💬</span> Chat
+            </h1> -->
+        </div>
+
+         
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chat-messages">
+            <!-- Incoming Message -->
+            <div class="message message-incoming">
+                <p>Hey, how are you doing today?</p>
+                <span class="text-sm float-right">Aditya | 10 september 12:30</span>
+            </div>
+
+            <!-- Outgoing Message -->
+            <div class="message message-outgoing">
+                <p>I'm great, thanks for asking! How about you?</p>
+                <span class="text-sm float-right">Mayank | 10 september 12:30</span>
+            </div>
+            
+            <!-- Incoming Message 2 -->
+            <div class="message message-incoming">
+                <p>I'm doing well, thanks! Just working on a project.</p>
+                <span class="text-sm float-right">Aditya | 10 september 12:30</span>
+            </div>
+
+            <!-- Outgoing Message 2 -->
+            <div class="message message-outgoing">
+                <p>That's awesome! What kind of project is it?</p>
+                <span class="text-sm float-right">Mayank | 10 september 12:30</span>
+            </div>
+        </div>
+        <!-- <div class = "message-feedback">
+                <p class="feedback">
+                    Mayank is typing....
+                </p>
+        </div> -->
+
+        <!-- Chat Input -->
+        <!-- The parent container has been updated to use flexbox and align the items. -->
+        <div class="chat-input-container">
+            <form id="send-container" class="flex items-center space-x-4">
+                <!-- The input now has the 'flex-1' class to make it fill available space. -->
+                <!-- The ID has been corrected to 'chat-input' and the class is now 'chat-input' -->
+                <input type="text" id="chat-input" class="chat-input" placeholder="Type your message here...">
+                <button class="send-button" type="submit">Send</button>
+            </form>
+        </div>
+           
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src ="main.js"></script>
+</body>
+</html>
